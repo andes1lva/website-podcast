@@ -10,7 +10,7 @@ logger.info('[DB] Iniciando configuração do banco de dados...');
 const pool = new Pool({
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'helenaemaite1718staging',
+  password: process.env.DB_PASSWORD || 'teste',
   port: parseInt(process.env.DB_PORT) || 6543,
   database: process.env.DB_NAME || 'postgres',
   ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
