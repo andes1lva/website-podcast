@@ -1,11 +1,11 @@
 // Configuração dinâmica da URL do Back-end com base no domínio do Front-end
 const API_URL = 'https://webpodcast-staging.onrender.com';
 const AuthService = {
-    async register(userData) {
+    async register(data) {
         const response = await fetch(`${API_URL}/auth/register`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(userData)
+            body: JSON.stringify(data)
         });
 
         const text = await response.text();
@@ -13,12 +13,14 @@ const AuthService = {
 
         try {
             serverResponseData = text ? JSON.parse(text) : {};
+
         } catch (e) {
             console.error("Resposta do servidor não é um JSON válido:", text);
             serverResponseData = { error: "Erro na resposta do servidor." };
         }
 
         return { ok: response.ok, data: serverResponseData };
+
     },
 
     async login(credentials) {
@@ -86,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+
             UI.clearError();
             UI.toggleLoading(true, 'btnRegister');
 
@@ -102,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!res.ok) throw new Error(res.data.error || 'Erro no cadastro');
 
                 alert('Cadastro realizado com sucesso!');
-                window.location.href = '/login';
+                window.location.href = '/login.html';
             } catch (err) {
                 UI.showError(err.message);
                 console.error('[CLIENTE] Detalhes do Erro:', err);
@@ -116,25 +119,29 @@ document.addEventListener('DOMContentLoaded', () => {
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const email = document.getElementById('login_email')?.value;
+            const email = document.getElementById('email')?.value;
             const password = document.getElementById('password')?.value;
 
-            if (!email || !password) {
-                alert('Por favor, preencha e-mail e senha.');
-                return;
+            if (email.trim() !== "" && password.trim() !== "") {
+                alert('Aguarde... entrando no portalcast');
+                const sleep = ms => new Promise(res => setTimeout(res, ms));
+                await sleep(3000);
+            } else {
+                alert('Email ou senha incorretos!');
             }
+
 
             try {
                 const res = await AuthService.login({ email, password });
 
                 if (res.ok) {
                     localStorage.setItem('jwt', res.data.token);
-                    window.location.href = '/dashboard';
+                    window.location.href = '/dashboard.html';
                 } else {
                     alert('Erro: ' + res.data.error);
                 }
             } catch (err) {
-                console.error('Erro na autenticação:', err);
+                console.error('Erro na autenticação do usuário:', err);
             }
         });
     }
